@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bears Scoreboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bears Nation</title>
+<meta name="theme-color" content="#0b162a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bears">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +19,7 @@
 --head:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--body:'Public Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{background:var(--navy);color:var(--text);font:400 15px/1.5 var(--body);min-height:100vh}
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.wrap{max-width:960px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:3px solid var(--orange)}
 h1{font:900 clamp(34px,7vw,56px)/.9 var(--head);letter-spacing:.01em}
 .rec{text-align:right}
@@ -90,7 +98,7 @@ footer{margin-top:30px;color:var(--mute);font-size:12px}
   <section id="tab-games"></section>
   <section id="tab-game" hidden></section>
   <section id="tab-stats" hidden></section>
-  <footer id="foot">Data from ESPN's public API. Not affiliated with the NFL or the Chicago Bears.</footer>
+  <footer id="foot">Created by Gavin Carver. Data from ESPN's public API. Not affiliated with the NFL or the Chicago Bears.</footer>
 </div>
 
 <script>
@@ -280,6 +288,8 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
 }));
 
 refresh();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
